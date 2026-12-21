@@ -1,0 +1,25 @@
+{
+  "name": "certichain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test scripts/workflow.test.js",
+    "demo": "node scripts/demo.js"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "multiformats": "^13.4.2",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@helia/unixfs": "^6.0.4",
+    "blockstore-core": "^6.1.3",
+    "ganache": "^7.9.2",
+    "solc": "0.8.20",
+    "vite": "^7.3.8"
+  }
+}

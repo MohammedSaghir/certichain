@@ -1,0 +1,63 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #18233b;
+  background: #f3f2ee;
+  --navy: #18233b;
+  --muted: #586378;
+  --line: #dadde1;
+  --gold: #c7a96f;
+  --card: #fffefa;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.top { display: flex; align-items: center; gap: 18px; min-height: 74px; padding: 10px clamp(16px, 5vw, 80px); color: #f8f6ed; background: #121d34; }
+.brand { color: inherit; text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+.wordmark { display: grid; place-items: center; width: 33px; height: 35px; border: 1px solid var(--gold); border-radius: 4px; color: #dfc591; font: bold 1.4rem Georgia, serif; }
+.network { color: #e3d2aa; font-size: .82rem; }
+.wallet { border-color: #6d7790; background: #26354f; color: #fff; }
+.top label { color: #efebdf; margin: 0; }
+.top select { min-width: 130px; padding: 6px; }
+.wrap { max-width: 1290px; margin: auto; padding: 0 clamp(16px, 5vw, 65px) 56px; }
+nav { display: flex; border-bottom: 1px solid #d2d3d6; gap: 8px; margin: 20px 0 30px; overflow-x: auto; }
+nav button { background: transparent; color: var(--muted); border: 0; border-radius: 0; border-bottom: 2px solid transparent; padding: 12px 14px; }
+nav button[aria-current] { color: var(--navy); border-bottom-color: #9a7236; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.85rem); margin: 0 0 9px; line-height: 1.07; }
+h2 { margin: 0 0 16px; font-size: 1.55rem; }
+h3 { margin: 0 0 8px; font-size: .92rem; }
+.intro { color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+label { display: grid; gap: 6px; margin: 0 0 12px; font-weight: 650; font-size: .83rem; }
+input, select { min-width: 0; width: 100%; border: 1px solid #ccd0d8; border-radius: 6px; color: #18233b; padding: 9px; background: #fff; font: inherit; font-weight: 400; }
+input[type=file] { padding: 6px; }
+input[type=file]::file-selector-button { padding: 5px 9px; border-radius: 3px; border: 0; background: #eeeef2; color: #39445e; cursor: pointer; }
+button { background: #fffefa; border: 1px solid #adb3bf; color: #26334e; border-radius: 6px; padding: 9px 12px; font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(.94); }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: #25395e; color: #fff; border-color: #25395e; }
+button.danger { border-color: #b28b80; color: #883729; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #775927; outline-offset: 2px; }
+.notice { margin: 10px 0; background: #e8edf5; color: #25395e; padding: 10px 11px; font-size: .86rem; border-radius: 5px; line-height: 1.45; overflow-wrap: anywhere; }
+.notice.success { background: #e3efe5; color: #225432; }
+.notice.error { background: #f7e7e3; color: #802e24; }
+.secondary { color: var(--muted); font-size: .87rem; }
+.divider { margin: 17px 0 13px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: .79rem; }
+.data { background: #f2f3f6; border-radius: 6px; padding: 12px; display: grid; grid-template-columns: minmax(75px, auto) minmax(0, 1fr); gap: 7px 10px; font-size: .82rem; }
+.data dt { font-weight: 650; }
+.data dd { margin: 0; overflow-wrap: anywhere; }
+.actions, .inline { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline { align-items: flex-end; }
+.inline label { flex: 1 1 260px; margin: 0; }
+details { padding: 9px; margin: 10px 0; background: #efeff3; border-radius: 6px; }
+summary { cursor: pointer; font-size: .84rem; font-weight: 650; }
+details[open] summary { margin-bottom: 10px; }
+.student-record { border-top: 1px solid var(--line); padding: 13px 0; }
+.student-record a, .data a { color: #284879; font-size: .84rem; overflow-wrap: anywhere; }
+.student-record .actions { align-items: center; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .top { flex-wrap: wrap; gap: 10px; }
+  .wrap { padding-bottom: 32px; }
+}

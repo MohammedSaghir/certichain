@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121d34">
+  <title>CertiChain — Registre des certificats</title>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="wordmark" aria-hidden="true">C</span>CertiChain</a>
+    <span id="network" class="network">Ethereum Sepolia</span>
+    <label id="demo-control" hidden>Compte local <select id="demo-account"></select></label>
+    <button id="connect" type="button" class="wallet">Connecter MetaMask</button>
+  </header>
+  <div class="wrap">
+    <nav aria-label="Espaces CertiChain">
+      <button data-view="verify" aria-current="page">Vérification</button>
+      <button data-view="student">Étudiant</button>
+      <button data-view="issuer">Établissement</button>
+    </nav>
+    <main>
+      <div id="wallet-status" role="status" class="notice" hidden></div>
+      <section id="view-verify" class="view">
+        <h1>Vérifier un certificat</h1>
+        <p class="intro">Contrôlez le PDF reçu ou retrouvez son état dans le registre à partir d’une empreinte partagée.</p>
+        <div class="grid">
+          <article class="card">
+            <h2>Rechercher dans le registre</h2>
+            <label>Certificat PDF <input id="verify-file" type="file" accept=".pdf,application/pdf"></label>
+            <button id="verify-pdf" class="primary">Vérifier le PDF</button>
+            <div class="divider">ou rechercher par empreinte</div>
+            <label>Keccak-256 <input id="verify-digest" placeholder="0x…" spellcheck="false"></label>
+            <button id="verify-hash">Vérifier l’empreinte</button>
+          </article>
+          <article class="card">
+            <h2>Résultat</h2>
+            <p id="verify-empty" class="secondary">L’état du certificat et les données enregistrées apparaîtront ici.</p>
+            <div id="verify-status" role="status" class="notice" hidden></div>
+            <dl id="verify-details" class="data" hidden></dl>
+            <button id="verify-download" hidden>Télécharger le PDF IPFS</button>
+            <div id="download-status" role="status" class="notice" hidden></div>
+          </article>
+        </div>
+      </section>
+      <section id="view-student" class="view" hidden>
+        <h1>Mes certificats</h1>
+        <p class="intro">Retrouvez les documents inscrits à une adresse Ethereum et transmettez leur lien de vérification.</p>
+        <article class="card">
+          <div class="inline">
+            <label>Adresse de l’étudiant <input id="student-address" placeholder="0x…" spellcheck="false"></label>
+            <button id="my-address">Utiliser mon compte</button>
+            <button id="student-load" class="primary">Consulter</button>
+          </div>
+          <div id="student-status" role="status" class="notice" hidden></div>
+          <div id="student-results"></div>
+          <button id="student-more" hidden>Voir les suivants</button>
+        </article>
+      </section>
+      <section id="view-issuer" class="view" hidden>
+        <h1>Délivrer un certificat</h1>
+        <p class="intro">Préparez le PDF, vérifiez sa copie IPFS et inscrivez son empreinte avec le portefeuille habilité.</p>
+        <div class="grid">
+          <article class="card">
+            <h2>Document PDF</h2>
+            <label>Titulaire <input id="recipient-name" autocomplete="off" maxlength="80" placeholder="Nour El Amrani"></label>
+            <label>Intitulé du diplôme ou de l’attestation <input id="award" maxlength="150" placeholder="Attestation de réussite"></label>
+            <label>Date de délivrance <input id="issued-date" type="date"></label>
+            <label>Adresse de l’étudiant <input id="recipient" placeholder="0x…" spellcheck="false"></label>
+            <div class="actions">
+              <button id="generate" class="primary">Générer le PDF</button>
+              <button id="download-draft" disabled>Télécharger le PDF</button>
+            </div>
+            <details><summary>Importer un PDF existant</summary>
+              <label>Certificat PDF <input id="issuer-file" type="file" accept=".pdf,application/pdf"></label>
+            </details>
+            <div id="draft-status" role="status" class="notice" hidden></div>
+          </article>
+          <article class="card">
+            <h2>Publication</h2>
+            <dl id="draft-details" class="data" hidden></dl>
+            <details id="pin-details"><summary>Envoyer le PDF sur IPFS</summary>
+              <label id="signed-field">URL d’envoi Pinata signée <input id="signed-url" type="password" autocomplete="off"></label>
+              <button id="pin">Envoyer le PDF</button>
+            </details>
+            <label>CID IPFS <input id="cid" placeholder="bafy…" spellcheck="false"></label>
+            <button id="issue" class="primary">Délivrer le certificat</button>
+            <div id="issue-status" role="status" class="notice" hidden></div>
+          </article>
+          <article class="card">
+            <h2>Révocation</h2>
+            <label>Empreinte du certificat <input id="revoke-digest" placeholder="0x…" spellcheck="false"></label>
+            <label>Motif
+              <select id="revoke-reason">
+                <option value="1">Erreur de délivrance</option>
+                <option value="2">Fraude</option>
+                <option value="3">Certificat remplacé</option>
+              </select>
+            </label>
+            <button id="revoke" class="danger">Révoquer le certificat</button>
+            <div id="revoke-status" role="status" class="notice" hidden></div>
+          </article>
+          <article class="card">
+            <h2>Habilitations d’émission</h2>
+            <label>Adresse de l’établissement <input id="admin-issuer" placeholder="0x…" spellcheck="false"></label>
+            <label>Nom figurant au registre <input id="admin-name" maxlength="120"></label>
+            <div class="actions"><button id="enable">Habiliter</button><button id="disable">Désactiver</button></div>
+            <div id="admin-status" role="status" class="notice" hidden></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
